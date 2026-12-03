@@ -10,34 +10,37 @@
 <body>
     <h1>Encontrar la palabra más larga</h1>
 
-    <form method="post">
+    <form method="get">
         <label for="texto">Introduce un texto:</label><br>
-        <textarea id="texto" name="texto" required rows="4" cols="50"><?= htmlspecialchars($texto, ENT_QUOTES, 'UTF-8') ?></textarea><br>
-        <button type="submit">Buscar</button>
+        <textarea id="texto" name="texto" required rows="4" cols="50"></textarea><br>
+        <input type="submit" name="submit" value="Enviar">
     </form>
 
     <?php
-    $texto = "";
-    $palabraLarga = null;
-    if ($_SERVER["REQUEST_METHOD"] === "POST") {
-        $texto = trim($_POST["texto"] ?? "");
-        if ($texto !== "") {
-            $palabras = preg_split('/\s+/u', $texto, -1, PREG_SPLIT_NO_EMPTY);
-            $palabraLarga = "";
-            foreach ($palabras as $palabra) {
-                if (mb_strlen($palabra, "UTF-8") > mb_strlen($palabraLarga, "UTF-8")) {
-                    $palabraLarga = $palabra;
-                }
-            }
-        }
-    }
-    ?>
+    
+        $masLarga = "";
 
-    <?php if ($palabraLarga !== null): ?>
-        <p>La palabra más larga es: <strong><?= htmlspecialchars($palabraLarga, ENT_QUOTES, 'UTF-8') ?></strong></p>
-    <?php elseif ($_SERVER["REQUEST_METHOD"] === "POST"): ?>
-        <p>El texto no contiene palabras.</p>
-    <?php endif; ?>
+        if (isset($_GET["submit"])) {
+
+            $texto = $_GET["texto"];
+
+            $palabras = explode(" ", $texto);
+
+            foreach($palabras as $palabra){
+
+                if(strlen($palabra) > strlen($masLarga)){
+
+                    $masLarga = $palabra;
+
+                }
+
+            }
+
+            echo "Palabra mas larga: " . $masLarga;
+
+        }
+
+    ?>
 
 </body>
 
