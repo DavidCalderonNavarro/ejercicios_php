@@ -11,31 +11,44 @@
     <h1>Ordenación por burbuja</h1>
 
     <?php
-    function ordenarBurbuja(array &$datos): void
+
+    function ordenarBurbuja($array)
     {
-        $n = count($datos);
+
+        $n = count($array);
+
         for ($i = 0; $i < $n - 1; $i++) {
+
             $huboCambio = false;
+
             for ($j = 0; $j < $n - $i - 1; $j++) {
-                if ($datos[$j] > $datos[$j + 1]) {
-                    $aux = $datos[$j];
-                    $datos[$j] = $datos[$j + 1];
-                    $datos[$j + 1] = $aux;
+
+                if ($array[$j] > $array[$j + 1]) {
+
+                    $aux = $array[$j];
+                    $array[$j] = $array[$j + 1];
+                    $array[$j + 1] = $aux;
                     $huboCambio = true;
+
                 }
+
             }
+
             if (!$huboCambio) break;
+            
         }
+
+        return $array;
     }
 
-    $datos = ['Pérez', 'García', 'López', 'Márquez', 'Álvarez', 'Domínguez', 'Ruíz', 'Díaz'];
+    $datos = ['Pérez', 'García', 'López', 'Márquez', 'Alvarez', 'Domínguez', 'Ruíz', 'Díaz'];
     $numeros = [8, 3, 10, 1, 6, 2];
-    ordenarBurbuja($datos);
-    ordenarBurbuja($numeros);
+    $nuevo1 = ordenarBurbuja($datos);
+    $nuevo2 = ordenarBurbuja($numeros);
     ?>
 
-    <p>Nombres ordenados: <?= htmlspecialchars(implode(", ", $datos), ENT_QUOTES, 'UTF-8') ?></p>
-    <p>Números ordenados: <?= htmlspecialchars(implode(", ", $numeros), ENT_QUOTES, 'UTF-8') ?></p>
+    <p>Nombres ordenados: <?= htmlspecialchars(implode(", ", $nuevo1), ENT_QUOTES, 'UTF-8') ?></p>
+    <p>Números ordenados: <?= htmlspecialchars(implode(", ", $nuevo2), ENT_QUOTES, 'UTF-8') ?></p>
 
 </body>
 
