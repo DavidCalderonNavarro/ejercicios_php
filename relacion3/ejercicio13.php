@@ -11,43 +11,141 @@
 <body class="container py-4">
     <h1>Funciones de cadenas</h1>
 
-    <form method="post" class="mb-4">
+    <form method="get" class="mb-4">
         <label for="texto" class="form-label">Introduce una cadena:</label>
-        <textarea class="form-control" id="texto" name="texto" rows="3" required><?= htmlspecialchars($texto, ENT_QUOTES, 'UTF-8') ?></textarea>
-        <button class="btn btn-primary mt-3" type="submit">Procesar</button>
+        <textarea class="form-control" id="texto" name="texto" rows="3" required></textarea>
+        <button class="btn btn-primary mt-3" type="submit" name="submit">Procesar</button>
     </form>
 
     <?php
-    $texto = "";
-    $datos = null;
-    if ($_SERVER["REQUEST_METHOD"] === "POST") {
-        $texto = $_POST["texto"] ?? "";
-        $sinEspaciosExtremos = trim($texto);
-        $palabras = preg_split('/\s+/u', $sinEspaciosExtremos, -1, PREG_SPLIT_NO_EMPTY);
-        $invertida = implode("", array_reverse(preg_split('//u', $texto, -1, PREG_SPLIT_NO_EMPTY)));
-        $normalizada = mb_strtolower(preg_replace('/[^\p{L}\p{N}]/u', '', $texto), "UTF-8");
-        $esPalindroma = $normalizada !== "" && $normalizada === implode("", array_reverse(preg_split('//u', $normalizada, -1, PREG_SPLIT_NO_EMPTY)));
-        $datos = [
-            "Cadena al revés" => $invertida . " — " . ($esPalindroma ? "Es palíndroma" : "No es palíndroma"),
-            "Palabras en orden inverso" => implode(" ", array_reverse($palabras)),
-            "Mayúsculas" => mb_strtoupper($texto, "UTF-8"),
-            "Minúsculas" => mb_strtolower($texto, "UTF-8"),
-            "Recuento" => "Caracteres (incluidos espacios): " . mb_strlen($texto, "UTF-8") . "; palabras: " . count($palabras),
-            "crypt" => crypt($texto, "php"),
-            "md5" => md5($texto),
-            "sha1" => sha1($texto)
-        ];
-    }
+
+    if (isset($_GET["submit"])) {
+
+
+        $texto = $_GET["texto"];
+
+        //Al reves y si es palindroma o no
+        $alReves = strrev($texto);
+        $palindromo = false;
+
+        if ($texto == $alReves) {
+
+            $palindromo = true;
+        }
     ?>
 
-    <?php if ($datos !== null): ?>
-        <?php foreach ($datos as $titulo => $valor): ?>
-            <div class="alert alert-info" role="alert">
-                <strong><?= htmlspecialchars($titulo, ENT_QUOTES, 'UTF-8') ?>:</strong>
-                <?= htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') ?>
-            </div>
-        <?php endforeach; ?>
-    <?php endif; ?>
+        <div class="alert alert-primary">
+            Cadena al reves: <?= $alReves; ?> <br>
+            ¿Es palidromo?: <?= $palindromo ?>
+        </div>
+
+    <?php
+
+    }
+
+    ?>
+
+    <?php
+
+    if (isset($_GET["submit"])) {
+
+
+        $texto = $_GET["texto"];
+
+        //Invierto la cadena de texto
+
+        $separada = explode(" ", $texto);
+        $invertida = array_reverse($separada);
+        $fraseFinal = implode(" ", $invertida);
+
+    ?>
+
+        <div class="alert alert-success">
+            Frase invertida: <?= $fraseFinal ?>
+        </div>
+
+    <?php
+
+    }
+
+    ?>
+
+    <?php
+
+    if (isset($_GET["submit"])) {
+
+
+        $texto = $_GET["texto"];
+
+        //Mayuscula y minuscula
+
+        $mayusculas = strtoupper($texto);
+        $minusculas = strtolower($texto);
+
+    ?>
+
+        <div class="alert alert-warning">
+            Frase en mayusculas: <?= $mayusculas ?> <br>
+            Frase en minusculas: <?= $minusculas ?>
+        </div>
+
+    <?php
+
+    }
+
+    ?>
+
+    <?php
+
+    if (isset($_GET["submit"])) {
+
+
+        $texto = $_GET["texto"];
+
+        //Mayuscula y minuscula
+
+        $caracteres = mb_strlen($texto);
+        $palabras = str_word_count($texto);
+
+    ?>
+
+        <div class="alert alert-primary">
+            Recuento de caracteres: <?= $caracteres ?> <br>
+            Recuento de palabras: <?= $palabras ?>
+        </div>
+
+    <?php
+
+    }
+
+    ?>
+
+    <?php
+
+    if (isset($_GET["submit"])) {
+
+
+        $texto = $_GET["texto"];
+
+        //Mayuscula y minuscula
+
+        $md5 = md5($texto);
+        $sha1 = sha1($texto);
+        $crypt = 	crypt($texto, "sal123");
+
+    ?>
+
+        <div class="alert alert-success">
+            MD5: <?= $md5 ?> <br>
+            SHA1: <?= $sha1 ?> <br>
+            CRYPT: <?= $crypt ?>
+        </div>
+
+    <?php
+
+    }
+
+    ?>
 
 </body>
 
